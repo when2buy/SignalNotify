@@ -3,10 +3,20 @@
 A super simple, open-source notification system for stock/crypto alerts. Get alerts via Email, Telegram, Discord, or SMS.
 
 **Features:**
-- Multi-channel notifications (Email, Telegram, Discord, SMS)
+- Multi-channel notifications
 - Bitcoin price alerts with ChatGPT analysis
 - Unified interface: `notify(channel, message)`
 - < 100 lines of core code
+
+## Channel Support
+
+| Channel | Status | Description |
+|---------|--------|-------------|
+| Email | ✅ Ready | Gmail SMTP |
+| Telegram | 🚧 TODO | Bot API implemented, needs testing |
+| Discord | 🚧 TODO | Webhook implemented, needs testing |
+| SMS | 🚧 TODO | Twilio API implemented, needs testing |
+| OpenAI | ✅ Ready | ChatGPT analysis for BTC |
 
 ## Quick Start
 
@@ -35,7 +45,7 @@ Copy `.env.example` to `.env` and fill in your credentials:
 cp .env.example .env
 ```
 
-### Email (Gmail)
+### Email (Gmail) ✅
 1. Enable 2FA on your Google account
 2. Generate App Password: Google Account -> Security -> App Passwords
 3. Add to `.env`:
@@ -45,26 +55,26 @@ cp .env.example .env
    EMAIL_RECIPIENT=recipient@example.com
    ```
 
-### Telegram
-1. Create a bot via [@BotFather](https://t.me/botfather) -> get `BOT_TOKEN`
-2. Send a message to your bot, then visit `https://api.telegram.org/bot<TOKEN>/getUpdates` -> get `CHAT_ID`
-3. Add to `.env`
-
-### Discord
-1. Server Settings -> Integrations -> Webhooks -> New Webhook
-2. Copy Webhook URL -> add to `.env`
-
-### SMS (Twilio)
-1. Sign up at [twilio.com](https://twilio.com)
-2. Get Account SID, Auth Token, and a phone number
-3. Add to `.env`
-
-### OpenAI (for ChatGPT analysis)
+### OpenAI (for ChatGPT analysis) ✅
 1. Get API key from [platform.openai.com](https://platform.openai.com)
 2. Add to `.env`:
    ```
    OPENAI_API_KEY=sk-your-api-key
    ```
+
+### Telegram 🚧
+1. Create a bot via [@BotFather](https://t.me/botfather) -> get `BOT_TOKEN`
+2. Send a message to your bot, then visit `https://api.telegram.org/bot<TOKEN>/getUpdates` -> get `CHAT_ID`
+3. Add to `.env`
+
+### Discord 🚧
+1. Server Settings -> Integrations -> Webhooks -> New Webhook
+2. Copy Webhook URL -> add to `.env`
+
+### SMS (Twilio) 🚧
+1. Sign up at [twilio.com](https://twilio.com)
+2. Get Account SID, Auth Token, and a phone number
+3. Add to `.env`
 
 ## Usage
 
